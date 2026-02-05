@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Historique des simulations – HealthML{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Historique de vos simulations</h2>
+
+{% if simulations %}
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Âge</th>
+                    <th>Sexe</th>
+                    <th>IMC</th>
+                    <th>Fumeur</th>
+                    <th>Enfants</th>
+                    <th>Région</th>
+                    <th>Charges estimées</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in simulations %}
+                    <tr>
+                        <td>{{ s.created_at.strftime("%d/%m/%Y %H:%M") }}</td>
+                        <td>{{ s.age }}</td>
+                        <td>{% if s.sex == 'male' %}Homme{% elif s.sex == 'female' %}Femme{% else %}-{% endif %}</td>
+                        <td>{{ "%.1f"|format(s.bmi) }}</td>
+                        <td>{{ "Oui" if s.smoker else "Non" }}</td>
+                        <td>{{ s.children }}</td>
+                        <td>{{ s.region }}</td>
+                        <td><strong>{{ "%.2f"|format(s.predicted_charges) }} $</strong></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="text-muted">
+        Vous n'avez pas encore réalisé de simulation. Commencez par
+        <a href="{{ url_for('client_simulate') }}">simuler vos charges</a>.
+    </p>
+{% endif %}
+{% endblock %}

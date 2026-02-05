@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% if plan %}
+    {% set page_title = "Modifier un plan" %}
+{% else %}
+    {% set page_title = "Créer un nouveau plan" %}
+{% endif %}
+
+{% block title %}{{ page_title }} – Admin{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{{ page_title }}</h2>
+
+<form method="post" class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Nom du plan</label>
+        <input type="text" class="form-control" name="name"
+               value="{{ plan.name if plan else '' }}" required>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Prix de base ($)</label>
+        <input type="number" step="0.01" class="form-control" name="base_price"
+               value="{{ plan.base_price if plan and plan.base_price is not none else '' }}">
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Actif ?</label><br>
+        <input type="checkbox" class="form-check-input" id="is_active"
+               name="is_active"
+               {% if (plan and plan.is_active) or not plan %}checked{% endif %}>
+        <label class="form-check-label ms-1" for="is_active">Plan disponible</label>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Niveau de couverture</label>
+        <select class="form-select" name="coverage_level">
+            <option value="">Non spécifié</option>
+            <option value="basic"   {% if plan and plan.coverage_level == 'basic' %}selected{% endif %}>Basic</option>
+            <option value="standard"{% if plan and plan.coverage_level == 'standard' %}selected{% endif %}>Standard</option>
+            <option value="premium" {% if plan and plan.coverage_level == 'premium' %}selected{% endif %}>Premium</option>
+        </select>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Niveau de risque ciblé</label>
+        <select class="form-select" name="target_risk_level">
+            <option value="">Non spécifié</option>
+            <option value="low"    {% if plan and plan.target_risk_level == 'low' %}selected{% endif %}>Risque faible</option>
+            <option value="medium" {% if plan and plan.target_risk_level == 'medium' %}selected{% endif %}>Risque moyen</option>
+            <option value="high"   {% if plan and plan.target_risk_level == 'high' %}selected{% endif %}>Risque élevé</option>
+        </select>
+    </div>
+
+    <div class="col-12">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" name="description" rows="4">{{ plan.description if plan else '' }}</textarea>
+    </div>
+
+    <div class="col-12 mt-3">
+        <button type="submit" class="btn btn-primary">
+            {% if plan %}Enregistrer les modifications{% else %}Créer le plan{% endif %}
+        </button>
+        <a href="{{ url_for('admin_plans_list') }}" class="btn btn-outline-secondary ms-2">Annuler</a>
+    </div>
+</form>
+{% endblock %}

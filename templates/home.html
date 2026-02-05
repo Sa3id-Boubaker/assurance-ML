@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}HealthML – Accueil{% endblock %}
+
+{% block content %}
+<div class="row align-items-center">
+    <div class="col-md-6">
+        <h1 class="mb-3">HealthML</h1>
+        <h4 class="text-muted mb-4">Une assurance santé plus proche, plus intelligente.</h4>
+
+        <p class="mb-3">
+            HealthML aide les assureurs à mieux comprendre leurs clients, prédire les charges
+            médicales et proposer des plans personnalisés adaptés au profil de chaque assuré.
+        </p>
+
+        <ul>
+            <li>Simulation des charges médicales selon le profil.</li>
+            <li>Proposition de packs d’assurance adaptés (Étudiant, Famille, Premium, Senior…).</li>
+            <li>Vision admin pour suivre les profils et les simulations.</li>
+        </ul>
+
+        <div class="mt-4">
+<a href="{{ url_for('client_simulate') }}" class="btn btn-primary me-2">
+    Simuler mes charges
+</a>
+            <a href="#" class="btn btn-outline-primary disabled">Accéder à mon espace</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 text-center">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Pourquoi HealthML ?</h5>
+                <p class="card-text">
+                    Grâce à la data et au Machine Learning, HealthML permet de rendre
+                    l’assurance santé plus équitable, plus transparente et plus orientée prévention.
+                </p>
+                <p class="mb-0">
+                    <strong>Objectifs :</strong><br>
+                    Réduire la sinistralité, mieux maîtriser les coûts, améliorer l’expérience client.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

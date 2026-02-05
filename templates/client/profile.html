@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Profil Santé – HealthML{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Formulaire -->
+    <div class="col-lg-7 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h3 class="card-title mb-3">
+                    {% if profile %}Mettre à jour mon profil santé{% else %}Compléter mon profil santé{% endif %}
+                </h3>
+                <p class="text-muted mb-4">
+                    Ces informations seront utilisées pour personnaliser vos simulations, votre score de risque
+                    et les recommandations de plans d’assurance.
+                </p>
+
+                <form method="post" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Âge</label>
+                        <input type="number" class="form-control" name="age"
+                               value="{{ profile.age if profile else '' }}" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Sexe</label>
+                        <select class="form-select" name="sex" required>
+                            <option value="">Choisir...</option>
+                            <option value="male"   {% if profile and profile.sex == 'male' %}selected{% endif %}>Homme</option>
+                            <option value="female" {% if profile and profile.sex == 'female' %}selected{% endif %}>Femme</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">IMC (BMI)</label>
+                        <input type="number" step="0.1" class="form-control" name="bmi"
+                               value="{{ profile.bmi if profile else '' }}" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Fumeur ?</label>
+                        <select class="form-select" name="smoker" required>
+                            <option value="">Choisir...</option>
+                            <option value="yes" {% if profile and profile.smoker %}selected{% endif %}>Oui</option>
+                            <option value="no"  {% if profile and profile.smoker is not none and not profile.smoker %}selected{% endif %}>Non</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre d'enfants</label>
+                        <input type="number" class="form-control" name="children"
+                               value="{{ profile.children if profile else '0' }}" required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Région</label>
+                        <select class="form-select" name="region" required>
+                            <option value="">Choisir...</option>
+                            <option value="southeast" {% if profile and profile.region=='southeast' %}selected{% endif %}>Sud-Est</option>
+                            <option value="southwest" {% if profile and profile.region=='southwest' %}selected{% endif %}>Sud-Ouest</option>
+                            <option value="northwest" {% if profile and profile.region=='northwest' %}selected{% endif %}>Nord-Ouest</option>
+                            <option value="northeast" {% if profile and profile.region=='northeast' %}selected{% endif %}>Nord-Est</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            {% if profile %}Mettre à jour{% else %}Enregistrer{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Résumé -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Résumé de votre profil</h5>
+
+                {% if profile %}
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Âge :</strong> {{ profile.age }} ans
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Sexe :</strong>
+                            {% if profile.sex == 'male' %}Homme{% elif profile.sex == 'female' %}Femme{% else %}-{% endif %}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>IMC :</strong> {{ "%.1f"|format(profile.bmi) }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Fumeur :</strong> {{ "Oui" if profile.smoker else "Non" }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Enfants :</strong> {{ profile.children }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Région :</strong> {{ profile.region }}
+                        </li>
+                    </ul>
+                {% else %}
+                    <p class="text-muted mb-0">
+                        Vous n'avez pas encore complété votre profil santé.
+                        Remplissez le formulaire à gauche pour commencer.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Astuce :</strong> un profil complet et à jour permet d'obtenir des simulations
+            plus précises et des recommandations de plans mieux adaptées.
+        </div>
+    </div>
+</div>
+{% endblock %}

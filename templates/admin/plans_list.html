@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Plans d'assurance – Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Plans d'assurance</h2>
+    <a href="{{ url_for('admin_plan_create') }}" class="btn btn-primary">
+        Nouveau plan
+    </a>
+</div>
+
+{% if plans %}
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Niveau de couverture</th>
+                    <th>Cible de risque</th>
+                    <th>Prix de base</th>
+                    <th>Actif ?</th>
+                    <th style="width: 120px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in plans %}
+                    <tr>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.coverage_level or "-" }}</td>
+                        <td>{{ p.target_risk_level or "-" }}</td>
+                        <td>
+                            {% if p.base_price %}
+                                {{ "%.2f"|format(p.base_price) }} $
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if p.is_active %}
+                                <span class="badge bg-success">Actif</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Inactif</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('admin_plan_edit', plan_id=p.id) }}"
+                               class="btn btn-sm btn-outline-primary">Modifier</a>
+                            <form method="post"
+                                  action="{{ url_for('admin_plan_delete', plan_id=p.id) }}"
+                                  style="display:inline-block"
+                                  onsubmit="return confirm('Supprimer ce plan ?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    Suppr.
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="text-muted">
+        Aucun plan pour l’instant. Créez un premier plan d’assurance en cliquant sur
+        <strong>Nouveau plan</strong>.
+    </p>
+{% endif %}
+{% endblock %}

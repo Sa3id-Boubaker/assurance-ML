@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}HealthML{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Ton CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
+                HealthML
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('home') }}">Accueil</a>
+    </li>
+
+    {% if current_user.is_authenticated %}
+    {% if current_user.role == 'admin' %}
+        <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('admin_dashboard') }}">Admin</a>
+        </li>
+    {% else %}
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="clientMenu" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+                Mon espace
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="clientMenu">
+    <li><a class="dropdown-item" href="{{ url_for('client_dashboard') }}">Dashboard</a></li>
+    <li><a class="dropdown-item" href="{{ url_for('client_profile') }}">Profil santé</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="{{ url_for('client_simulate') }}">Simuler mes charges</a></li>
+    <li><a class="dropdown-item" href="{{ url_for('client_simulations') }}">Historique des simulations</a></li>
+</ul>
+
+        </li>
+    {% endif %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('logout') }}">Se déconnecter</a>
+    </li>
+{% else %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('login') }}">Connexion</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('register') }}">Créer un compte</a>
+    </li>
+{% endif %}
+
+</ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu -->
+    <main class="py-4">
+    <div class="container">
+
+        {% with messages = get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+                <div class="mb-3">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+
+    <!-- Footer -->
+    <footer class="py-3 mt-5 border-top bg-white">
+        <div class="container text-center text-muted">
+            <small>© 2025 HealthML – Une assurance plus proche, plus intelligente.</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+</body>
+</html>

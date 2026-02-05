@@ -1,0 +1,7 @@
+flask
+flask-sqlalchemy
+flask-login
+pandas
+joblib
+scikit-learn
+# catboost requires manual installation on Python 3.14 or downgrading python

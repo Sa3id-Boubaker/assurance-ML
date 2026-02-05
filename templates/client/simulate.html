@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Simulation des charges – HealthML{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Simulation de vos charges médicales</h2>
+
+<div class="row">
+    <!-- Formulaire -->
+    <div class="col-lg-7 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Paramètres de la simulation</h5>
+                <p class="text-muted">
+                    Les valeurs ci-dessous peuvent être ajustées pour tester différents scénarios.
+                </p>
+
+                <form method="post" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Âge</label>
+                        <input type="number" class="form-control" name="age"
+                               value="{{ form_data.age or '' }}" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Sexe</label>
+                        <select class="form-select" name="sex" required>
+                            <option value="">Choisir...</option>
+                            <option value="male"
+                                {% if form_data.sex == 'male' %}selected{% endif %}>Homme</option>
+                            <option value="female"
+                                {% if form_data.sex == 'female' %}selected{% endif %}>Femme</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">IMC (BMI)</label>
+                        <input type="number" step="0.1" class="form-control" name="bmi"
+                               value="{{ form_data.bmi or '' }}" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Fumeur ?</label>
+                        <select class="form-select" name="smoker" required>
+                            <option value="yes"
+                                {% if form_data.smoker == 'yes' %}selected{% endif %}>Oui</option>
+                            <option value="no"
+                                {% if form_data.smoker == 'no' %}selected{% endif %}>Non</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre d'enfants</label>
+                        <input type="number" class="form-control" name="children"
+                               value="{{ form_data.children or 0 }}" required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Région</label>
+                        <select class="form-select" name="region" required>
+                            <option value="southeast"
+                                {% if form_data.region == 'southeast' %}selected{% endif %}>Sud-Est</option>
+                            <option value="southwest"
+                                {% if form_data.region == 'southwest' %}selected{% endif %}>Sud-Ouest</option>
+                            <option value="northwest"
+                                {% if form_data.region == 'northwest' %}selected{% endif %}>Nord-Ouest</option>
+                            <option value="northeast"
+                                {% if form_data.region == 'northeast' %}selected{% endif %}>Nord-Est</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            Lancer la simulation
+                        </button>
+                        <a href="{{ url_for('client_simulations') }}" class="btn btn-outline-secondary ms-2">
+                            Voir l'historique
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Résultat -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Résultat de la simulation</h5>
+
+                {% if prediction is not none %}
+                    <p class="mb-2 text-muted">Estimation basée sur les paramètres saisis :</p>
+                    <h3 class="mb-3">
+                        {{ "%.2f"|format(prediction) }} $
+                    </h3>
+                    <p class="mb-0">
+                        Cette estimation est calculée par le modèle de Machine Learning CatBoost
+                        entraîné sur les données d’assurance.
+                    </p>
+                {% else %}
+                    <p class="text-muted mb-0">
+                        Lancez une simulation pour voir ici votre estimation de charges médicales.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Tip :</strong> utilisez différentes valeurs (IMC, fumeur, région…) pour comprendre
+            l’impact de chaque facteur sur vos charges estimées.
+        </div>
+    </div>
+</div>
+{% endblock %}
